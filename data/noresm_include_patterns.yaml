@@ -75,7 +75,7 @@ land:
   3hr:
     tavg: [clm2.h3a]
   yr:
-    tavg: [clm2.h2a]
+    tavg: [clm2.h1a]
 
 seaIce:
   mon:
