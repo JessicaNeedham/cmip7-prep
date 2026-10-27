@@ -225,11 +225,13 @@ def main():
         # Create base TSCollection
         logger.info("Starting ts_collection")
         ts_collection = TSCollection(hf_collection, outputdir, num_processes=workers)
+        logger.info("applying overwrite")
         ts_collection = ts_collection.apply_overwrite("*")
         if varlist:
             ts_collection = ts_collection.include("*", var_glob=varlist)
         if len(ts_collection) == 0:
             raise RuntimeError("No matching variables/files found for time series generation")          
+        logger.info("Starting execute")
         ts_collection.execute()
         logger.info("Finished ts_collection")
 
