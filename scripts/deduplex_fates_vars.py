@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+
+
 """ 
 Utility functions for processing multi-plexed FATES dimensions prior to cmorization
 
@@ -185,12 +188,13 @@ def main():
     outputdir = Path(args.outputdir)
     varlist = [var.strip() for var in args.varlist.split(",")]
 
+    print(inputdir)
+    
     # Ensure output directory exists
     os.makedirs(outputdir, exist_ok=True)
     
     # Process each file in the input directory
     for file_path in inputdir.glob("*.nc"):
-        
         dataset = xr.open_dataset(file_path)
     
         # Process each variable in the varlist
@@ -203,3 +207,5 @@ def main():
         deduplexed_dataset.to_netcdf(output_file_path)
         print(f"Processed {file_path} and saved to {output_file_path}")
 
+if __name__ == "__main__":
+    main()
