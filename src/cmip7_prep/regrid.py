@@ -380,14 +380,14 @@ def regrid_to_latlon(
 
     # In future: handle if the lat, lon coords are already present, but still on the wrong grid
     # or other changes to the grid should be made.
-    if resolution == "regular":
+    if resolution == "custom":
         if "lat" in var_da.dims and "lon" in var_da.dims:
             logger.info(
                 "Variable already has 'lat' and 'lon' dims; skipping regridding."
             )
             return var_da
         raise KeyError(
-            "regular grid is requested but variable does not have 'lat','lon' dims"
+            "custom grid is requested but variable does not have 'lat','lon' dims"
         )
 
     if "ncol" not in var_da.dims and "lndgrid" not in var_da.dims:
@@ -715,7 +715,9 @@ def _regrid_fx_once(
     out_vars = {}
     if sftlf_path:
         logger.debug("Getting sftlf from output path %s", sftlf_path)
-        out_vars["sftlf"] = xr.open_mfdataset(sftlf_path)["sftlf"]
+        # One file, so there is nothing to combine.  open_dataset also has no
+        # combine options, whose defaults xarray is changing.
+        out_vars["sftlf"] = xr.open_dataset(sftlf_path)["sftlf"]
 
     ds_fx_native = _build_fx_native(ds_native)
 

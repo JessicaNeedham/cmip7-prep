@@ -6,6 +6,11 @@ or to also run the embedded doctests:
     pytest --doctest-modules scripts/convert_csv_to_yaml.py tests/test_convert_csv_to_yaml.py -v
 """
 
+# Just over pylint's 1000-line limit once black has reformatted this file.  It
+# wants splitting at the _write_temp_csv helper -- string helpers above, file
+# reading below -- but it is mid-refactor, so not yet.
+# pylint: disable=too-many-lines
+
 import csv
 import os
 import sys
@@ -578,7 +583,7 @@ class TestReadCsvNorESM:
         ]
         data = read_csv(_write_temp_csv(tmp_path, self.FIELDNAMES, rows), self.CFG)
         assert data["atmos"]["dataset_overrides"]["institution_id"] == "NCC"
-        assert data["atmos"]["dataset_overrides"]["source_id"] == "NorESM3"
+        assert data["atmos"]["dataset_overrides"]["source_id"] == "NorESM3-LM"
 
     def test_dims_not_written_to_yaml(self, tmp_path):
         """The Dimensions column is read but not copied into the YAML.
@@ -917,7 +922,11 @@ class TestReadCsvCESM:
                 }
             )
         ]
-        data = read_csv(_write_temp_csv(tmp_path, self.FIELDNAMES, rows), self.CFG)
+        data = read_csv(
+            _write_temp_csv(tmp_path, self.FIELDNAMES, rows),
+            self.CFG,
+            short_format=False,
+        )
         var = data["atmos"]["variables"]["pr"]
         assert var["formula"] == "(PRECC + PRECL) * 1000.0"
         assert [s["model_var"] for s in var["sources"]] == ["PRECC", "PRECL"]
