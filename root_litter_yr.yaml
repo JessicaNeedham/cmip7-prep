@@ -1,0 +1,23 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+  cLitter_tavg-u-hxy-lnd:
+    description: Carbon in Above-ground Litter Pool
+    dims: [longitude latitude time]
+    formula: ( sumoverpft(FATES_LITTER_AG_FINE_EL, pftlist=[1], dimname='fates_levelem') +  sumoverpft(FATES_LITTER_BG_FINE_EL, pftlist=[1], dimname='fates_levelem') ) *FATES_FRACTION
+    sources: [model_var: FATES_LITTER_AG_FINE_EL, model_var: FATES_LITTER_BG_FINE_EL, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cRoot_tavg-u-hxy-lnd:
+    description: Carbon in Roots
+    dims: [longitude latitude time]
+    formula: ((FATES_SAPWOODC + FATES_STRUCTC - FATES_CROOTC + FATES_FROOTC))*FATES_FRACTION
+    sources: [model_var: FATES_SAPWOODC, model_var: FATES_STRUCTC, model_var: FATES_CROOTC, model_var: FATES_FRACTION, model_var: FATES_FROOTC]
+    table: land
+    units: kg m-2
+

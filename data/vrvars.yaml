@@ -1,0 +1,15 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+  soilRh_tavg-sl-hxy-lnd:
+    description: Vertically resolved soil respiration
+    dims: [lon, lat, sdepth, time]
+    formula: HR_vr * ZSOI / 1000
+    sources: [model_var: HR_vr, model_var: ZSOI]
+    table: land
+    units: kg m-2 s-1
+

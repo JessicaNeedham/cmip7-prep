@@ -1,0 +1,35 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+  fRootLitter_tavg-u-hxy-lnd:
+    description: Carbon Flux from Roots to Litter
+    dims: [longitude latitude time]
+    formula: (
+      (
+      sumoverpft(FATES_SAPWOODCTURN_CANOPY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls') + 
+      sumoverpft(FATES_SAPWOODCTURN_USTORY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls') + 
+      sumoverpft(FATES_STRUCTCTURN_CANOPY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13],dimname='fates_levscls') +
+      sumoverpft(FATES_STRUCTCTURN_USTORY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13],dimname='fates_levscls') - 
+      sumoverpft(FATES_CROOTCTURN_CANOPY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls') - 
+      sumoverpft(FATES_CROOTCTURN_USTORY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls') +
+      sumoverpft(FATES_FROOTCTURN_CANOPY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls') +
+      sumoverpft(FATES_FROOTCTURN_USTORY_SZ, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13], dimname='fates_levscls')
+      ) +
+      (sumoverpft(FATES_MORTALITY_CFLUX_PF, pftlist=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], dimname='fates_levpft') * 
+      ((FATES_SAPWOODC + FATES_STRUCTC - FATES_CROOTC + FATES_FROOTC)/FATES_VEGC))
+      )*FATES_FRACTION
+    sources: [model_var: FATES_SAPWOODCTURN_CANOPY_SZ, model_var: FATES_SAPWOODCTURN_USTORY_SZ,
+      model_var: FATES_STRUCTCTURN_CANOPY_SZ, model_var: FATES_STRUCTCTURN_USTORY_SZ,
+      model_var: FATES_CROOTCTURN_CANOPY_SZ, model_var: FATES_CROOTCTURN_USTORY_SZ,
+      model_var: FATES_MORTALITY_CFLUX_PF, model_var: FATES_SAPWOODC, model_var: FATES_STRUCTC, 
+      model_var: FATES_CROOTC, model_var: FATES_VEGC, model_var: FATES_FRACTION, model_var: FATES_FROOTC,
+      model_var: FATES_FROOTCTURN_CANOPY_SZ, model_var: FATES_FROOTCTURN_USTORY_SZ]
+    table: land
+    units: kg m-2 s-1
+
+
+

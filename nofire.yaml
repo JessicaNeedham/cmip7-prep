@@ -1,0 +1,23 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+
+  soilIce_tavg-sl-hxy-lnd:
+    description: Soil layer ice content
+    dims: [longitude latitude time]
+    sources: [model_var: SOILICE]
+    table: land
+    units: kg m-2
+
+
+  tsl_tavg-sl-hxy-lnd:
+    description: Soil temperature per layer
+    dims: [longitude latitude time]
+    sources: [model_var: TSOI]
+    table: land
+    units: K
+

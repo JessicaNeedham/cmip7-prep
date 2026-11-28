@@ -1,0 +1,17 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+
+  cSoilLayers_tavg-sl-hxy-lnd:
+    description: for models with vertically discretised soil carbon, report total
+      soil carbon for each level
+    dims: [lon, lat, sdepth, time]
+    formula: SOILC_vr * ZSOI / 1000
+    sources: [model_var: SOILC_vr, model_var: ZSOI]
+    table: land
+    units: kg m-2
+

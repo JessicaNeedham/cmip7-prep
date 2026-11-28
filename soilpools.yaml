@@ -1,0 +1,14 @@
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+  cSoilPools_tavg-u-hxy-lnd:
+    description: Carbon in individual soil pools
+    dims: [longitude latitude soilpools time]
+    formula: cSoilPools / 1000
+    sources: [model_var: cSoilPools]
+    table: land
+    units: kg m-2

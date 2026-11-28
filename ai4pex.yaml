@@ -1,0 +1,257 @@
+
+dataset_overrides:
+  institution_id: NCC
+  nominal_resolution: 200 km
+  source_id: NorESM3
+
+variables:
+
+  BA_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_BASALAREA_PF * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_BASALAREA_PF, model_var: FATES_FRACTION]
+    table: land
+    units: m2 ha-1
+
+  CA_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_CROWNAREA_PF * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_CROWNAREA_PF, model_var: FATES_FRACTION]
+    table: land
+    units: m2 ha-1
+
+  WBgrowthpft_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_BGSTRUCT_ALLOC_PF + FATES_BGSAPWOOD_ALLOC_PF + FATES_AGSTRUCT_ALLOC_PF
+      + FATES_AGSAPWOOD_ALLOC_PF) * 86400 * 365) * FATES_FRACTION
+    sources: [model_var: FATES_BGSTRUCT_ALLOC_PF, model_var: FATES_BGSAPWOOD_ALLOC_PF,
+      model_var: FATES_AGSTRUCT_ALLOC_PF, model_var: FATES_AGSAPWOOD_ALLOC_PF,
+      model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 yr-1
+
+  WBgrowthsize_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_STRUCT_ALLOC_USTORY_SZ + FATES_STRUCT_ALLOC_CANOPY_SZ
+      + FATES_SAPWOOD_ALLOC_USTORY_SZ + FATES_SAPWOOD_ALLOC_CANOPY_SZ) * 86400 * 365)
+      * FATES_FRACTION
+    sources: [model_var: FATES_STRUCT_ALLOC_USTORY_SZ, model_var: FATES_STRUCT_ALLOC_CANOPY_SZ,
+      model_var: FATES_SAPWOOD_ALLOC_USTORY_SZ, model_var: FATES_SAPWOOD_ALLOC_CANOPY_SZ,
+      model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 yr-1
+
+  albedo_tavg-u-hxy-lnd:
+    description: Gridcell Broadband albedo
+    dims: [longitude latitude time]
+    formula: FSR/FSDS
+    sources: [model_var: FSR, model_var: FSDS]
+    table: land
+    units: '%'
+
+  cfroot_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_FROOTC_SZ * FATES_FRACTION
+    sources: [model_var: FATES_FROOTC_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cleaf_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_LEAFC_SZ * FATES_FRACTION
+    sources: [model_var: FATES_LEAFC_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cother_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_STOREC_SZ + FATES_REPROC_SZ) * FATES_FRACTION
+    sources: [model_var: FATES_STOREC_SZ, model_var: FATES_REPROC_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cturnfroots_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_FROOTCTURN_CANOPY_SZ + FATES_FROOTCTURN_USTORY_SZ) * 86400 * 365)
+      * FATES_FRACTION
+    sources: [model_var: FATES_FROOTCTURN_CANOPY_SZ, model_var: FATES_FROOTCTURN_USTORY_SZ,
+      model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 yr-1
+
+  cturnleaf_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_LEAFCTURN_CANOPY_SZ + FATES_LEAFCTURN_USTORY_SZ) * 86400 * 365)
+      * FATES_FRACTION
+    sources: [model_var: FATES_LEAFCTURN_CANOPY_SZ, model_var: FATES_LEAFCTURN_USTORY_SZ,
+      model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 yr-1
+
+  cturnother_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_STORECTURN_CANOPY_SZ + FATES_STORECTURN_USTORY_SZ
+      + FATES_STRUCTCTURN_CANOPY_SZ + FATES_STRUCTCTURN_USTORY_SZ
+      + FATES_SAPWOODCTURN_CANOPY_SZ + FATES_SAPWOODCTURN_USTORY_SZ)
+      * 86400 * 365) * FATES_FRACTION
+    sources: [model_var: FATES_STORECTURN_CANOPY_SZ, model_var: FATES_STORECTURN_USTORY_SZ,
+      model_var: FATES_STRUCTCTURN_CANOPY_SZ, model_var: FATES_STRUCTCTURN_USTORY_SZ,
+      model_var: FATES_SAPWOODCTURN_CANOPY_SZ, model_var: FATES_SAPWOODCTURN_USTORY_SZ,
+      model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 yr-1
+
+  cveg_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_VEGC_PF * FATES_FRACTION
+    sources: [model_var: FATES_VEGC_PF, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cwoodsize_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_VEGC_SZ - (FATES_LEAFC_SZ + FATES_STOREC_SZ + FATES_FROOTC_SZ
+      + FATES_REPROC_SZ)) * FATES_FRACTION
+    sources: [model_var: FATES_VEGC_SZ, model_var: FATES_LEAFC_SZ, model_var: FATES_STOREC_SZ,
+      model_var: FATES_FROOTC_SZ, model_var: FATES_REPROC_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  cwood_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_VEGC_PF - (FATES_LEAFC_PF + FATES_STOREC_PF + FATES_FROOTC_PF
+      + FATES_REPROC_PF)) * FATES_FRACTION
+    sources: [model_var: FATES_VEGC_PF, model_var: FATES_LEAFC_PF, model_var: FATES_STOREC_PF,
+      model_var: FATES_FROOTC_PF, model_var: FATES_REPROC_PF, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2
+
+  forestfrac_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (sumoverpft(FATES_NOCOMP_PATCHAREA_PF, pftlist=[1, 2, 3, 4, 5, 6],
+      dimname='fates_levpft')) * FATES_FRACTION
+    sources: [model_var: FATES_NOCOMP_PATCHAREA_PF, model_var: FATES_FRACTION]
+    table: land
+    units: '%'
+
+  gpp_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_GPP_PF * FATES_FRACTION
+    sources: [model_var: FATES_GPP_PF, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 s-1
+
+  height_tavg-u-hxy-lnd:
+    dims: [longitude latitude time]
+    formula: FATES_MEAN_95PCTILE_HEIGHT * FATES_FRACTION
+    sources: [model_var: FATES_MEAN_95PCTILE_HEIGHT, model_var: FATES_FRACTION]
+    table: land
+    units: m
+
+  lai_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_LAI_PF * FATES_FRACTION
+    sources: [model_var: FATES_LAI_PF, model_var: FATES_FRACTION]
+    table: land
+    units: m2 m-2
+
+  nbp_tavg-u-hxy-lnd:
+    description: Net Biospheric Production
+    dims: [longitude latitude time]
+    formula: -FCO2 * (12.01/44.01)
+    positive: down
+    sources: [model_var: FCO2]
+    table: land
+    units: kg m-2 s-1
+
+  npp_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: FATES_NPP_PF * FATES_FRACTION
+    sources: [model_var: FATES_NPP_PF, model_var: FATES_FRACTION]
+    table: land
+    units: kg m-2 s-1
+
+  nstemsize_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_NPLANT_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_NPLANT_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1
+
+  stemmortbackground_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_BACKGROUND_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_BACKGROUND_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortcstarv_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_CSTARV_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_CSTARV_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortfire_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_FIRE_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_FIRE_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortfreezing_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_FREEZING_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_FREEZING_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmorthydro_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_HYDRAULIC_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_HYDRAULIC_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortimpact_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_IMPACT_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_IMPACT_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortlogging_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_LOGGING_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_LOGGING_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmortsenescence_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_SENESCENCE_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_SENESCENCE_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmort_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: ((FATES_MORTALITY_CANOPY_SZ + FATES_MORTALITY_USTORY_SZ) * 0.0001)
+      * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_CANOPY_SZ, model_var: FATES_MORTALITY_USTORY_SZ,
+      model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  stemmorttermination_tavg-u-hxy-multi:
+    dims: [longitude latitude time]
+    formula: (FATES_MORTALITY_TERMINATION_SZ * 0.0001) * FATES_FRACTION
+    sources: [model_var: FATES_MORTALITY_TERMINATION_SZ, model_var: FATES_FRACTION]
+    table: land
+    units: ha-1 yr-1
+
+  z0_tavg-u-hxy-lnd:
+    dims: [longitude latitude time]
+    sources: [model_var: Z0M]
+    table: land
+    units: m
