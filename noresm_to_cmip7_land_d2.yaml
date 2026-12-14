@@ -1,0 +1,22 @@
+
+variables:
+
+
+  WBgrowthsize_tavg-u-hxy-multi: ((FATES_STRUCT_ALLOC_SZ + FATES_SAPWOOD_ALLOC_SZ ) * 86400 * 365)*FATES_FRACTION
+
+  cmort_tavg-u-hxy-lnd: (FATES_MORTALITY_CFLUX_SZ)* 86400 * 365 * FATES_FRACTION
+
+  cveg_tavg-u-hxy-multi: (FATES_VEGC_PF)*FATES_FRACTION
+
+  cwoodsize_tavg-u-hxy-multi: (FATES_STRUCTC_SZ + FATES_SAPWOODC_SZ)*FATES_FRACTION
+
+  forestfrac_tavg-u-hxy-multi: (sumover_index(FATES_NOCOMP_PATCHAREA_PF, indexlist=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], dimname='fates_levpft'))*FATES_FRACTION
+
+  gpp_tavg-u-hxy-multi: (FATES_GPP)*FATES_FRACTION
+
+  npp_tavg-u-hxy-multi: (FATES_NPP)*FATES_FRACTION
+
+  nstemsize_tavg-u-hxy-multi: (FATES_NPLANT_SZ * 0.0001)*FATES_FRACTION
+
+  stemmort_tavg-u-hxy-multi: (FATES_MORTALITY_SZ* 0.0001)*FATES_FRACTION
+

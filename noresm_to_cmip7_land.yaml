@@ -1,0 +1,77 @@
+
+variables:
+
+  BA_tavg-u-hxy-multi: (FATES_BASALAREA_PF * 10000)*FATES_FRACTION
+
+  CA_tavg-u-hxy-multi: (FATES_CROWNAREA_PF * 10000)*FATES_FRACTION
+
+  WBgrowthpft_tavg-u-hxy-multi: ((FATES_BGSTRUCT_ALLOC_PF + FATES_BGSAPWOOD_ALLOC_PF
+    + FATES_AGSTRUCT_ALLOC_PF + FATES_AGSAPWOOD_ALLOC_PF) * 86400 * 365)*FATES_FRACTION
+
+  WBgrowthsize_tavg-u-hxy-multi: ((FATES_STRUCT_ALLOC_USTORY_SZ + FATES_STRUCT_ALLOC_CANOPY_SZ
+    + FATES_SAPWOOD_ALLOC_USTORY_SZ + FATES_SAPWOOD_ALLOC_CANOPY_SZ ) * 86400 * 365)*FATES_FRACTION
+
+  albedo_tavg-u-hxy-lnd: FSR/FSDS
+
+  cfroot_tavg-u-hxy-multi: (FATES_FROOTC_SZ)*FATES_FRACTION
+
+  cleaf_tavg-u-hxy-multi: (FATES_LEAFC_SZ)*FATES_FRACTION
+
+  cmort_tavg-u-hxy-multi: (FATES_MORTALITY_CFLUX_SZ)*FATES_FRACTION * 365 * 86400
+
+  cother_tavg-u-hxy-multi: (FATES_STOREC_SZ + FATES_REPROC_SZ)*FATES_FRACTION
+
+  cturnfroots_tavg-u-hxy-multi: ((FATES_FROOTCTURN_CANOPY_SZ + FATES_FROOTCTURN_USTORY_SZ
+    )* 86400 * 365)*FATES_FRACTION
+
+  cturnleaf_tavg-u-hxy-multi: ((FATES_LEAFCTURN_CANOPY_SZ + FATES_LEAFCTURN_USTORY_SZ)
+    * 86400 * 365)*FATES_FRACTION
+
+  cturnother_tavg-u-hxy-multi: ((FATES_STORECTURN_CANOPY_SZ + FATES_STORECTURN_USTORY_SZ
+    + FATES_STRUCTCTURN_CANOPY_SZ + FATES_STRUCTCTURN_USTORY_SZ + FATES_SAPWOODCTURN_CANOPY_SZ
+    + FATES_SAPWOODCTURN_USTORY_SZ) * 86400 * 365)*FATES_FRACTION
+
+  cveg_tavg-u-hxy-multi: (FATES_VEGC_PF)*FATES_FRACTION
+
+  cwoodsize_tavg-u-hxy-multi: (FATES_VEGC_SZ - (FATES_LEAFC_SZ + FATES_STOREC_SZ +
+    FATES_FROOTC_SZ + FATES_REPROC_SZ))*FATES_FRACTION
+
+  cwood_tavg-u-hxy-multi: (FATES_VEGC_PF - (FATES_LEAFC_PF + FATES_STOREC_PF + FATES_FROOTC_PF
+    + FATES_REPROC_PF))*FATES_FRACTION
+
+  forestfrac_tavg-u-hxy-multi: (sumover_index(FATES_NOCOMP_PATCHAREA_PF, indexlist=[1,
+    2, 3, 4, 5, 6], dimname='fates_levpft'))*FATES_FRACTION
+
+  gpp_tavg-u-hxy-multi: (FATES_GPP_PF)*FATES_FRACTION
+
+  height_tavg-u-hxy-lnd: (FATES_MEAN_95PCTILE_HEIGHT)*FATES_FRACTION
+
+  lai_tavg-u-hxy-multi: (FATES_LAI_PF)*FATES_FRACTION
+
+  nbp_tavg-u-hxy-lnd: -FCO2*(12.01/44.01)
+
+  npp_tavg-u-hxy-multi: (FATES_NPP_PF)*FATES_FRACTION
+
+  nstemsize_tavg-u-hxy-multi: (FATES_NPLANT_SZ * 10000)*FATES_FRACTION
+
+  stemmortbackground_tavg-u-hxy-multi: (FATES_MORTALITY_BACKGROUND_SZ * 10000)*FATES_FRACTION
+
+  stemmortcstarv_tavg-u-hxy-multi: (FATES_MORTALITY_CSTARV_SZ * 10000)*FATES_FRACTION
+
+  stemmortfire_tavg-u-hxy-multi: (FATES_MORTALITY_FIRE_SZ * 10000)*FATES_FRACTION
+
+  stemmortfreezing_tavg-u-hxy-multi: (FATES_MORTALITY_FREEZING_SZ * 10000)*FATES_FRACTION
+
+  stemmorthydro_tavg-u-hxy-multi: (FATES_MORTALITY_HYDRAULIC_SZ * 10000)*FATES_FRACTION
+
+  stemmortimpact_tavg-u-hxy-multi: (FATES_MORTALITY_IMPACT_SZ * 10000)*FATES_FRACTION
+
+  stemmortlogging_tavg-u-hxy-multi: (FATES_MORTALITY_LOGGING_SZ * 10000)*FATES_FRACTION
+
+  stemmortsenescence_tavg-u-hxy-multi: (FATES_MORTALITY_SENESCENCE_SZ * 10000)*FATES_FRACTION
+
+  stemmort_tavg-u-hxy-multi: ((FATES_MORTALITY_CANOPY_SZ + FATES_MORTALITY_USTORY_SZ)* 10000)*FATES_FRACTION
+
+  stemmorttermination_tavg-u-hxy-multi: (FATES_MORTALITY_TERMINATION_SZ * 10000)*FATES_FRACTION
+
+  z0_tavg-u-hxy-lnd: Z0M
