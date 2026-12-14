@@ -864,6 +864,8 @@ class CmorSession(
         sdepth_id = None
         lev_id = None
         funcax_id = None
+        funcax_id = None
+        funcax_id = None
 
         logger.debug("[CMOR axis debug] var_dims: %s", var_dims)
         has_latlon_dims = "lat" in var_dims and "lon" in var_dims
@@ -1285,6 +1287,20 @@ class CmorSession(
             )
 
         # -------------------------
+        # --- functional dimension: fates_levscls
+        # -------------------------
+        elif "fates_levscls" in var_dims:
+            values = ds["fates_levscls"].values
+            logger.debug("Defining functional scls axis for variable %s", var_name)
+            logger.debug("fates_levscls values: %s", values)
+            logger.debug("Setting functional scls axis")
+            funcax_id = cmor.axis(
+                table_entry="size",
+                units="",
+                coord_vals=np.arange(len(values)),  # np.asarray(values),
+            )    
+
+        # -------------------------
         # --- functional dimension: fates_levfuel
         # -------------------------
         elif "fates_levfuel" in var_dims:
@@ -1321,6 +1337,7 @@ class CmorSession(
             "yq": lat_id,  # MOM6
             "fates_levpft": funcax_id,
             "fates_levfuel": funcax_id,
+            "fates_levscls": funcax_id,
         }
         axes_ids = []
         for d in var_dims:
